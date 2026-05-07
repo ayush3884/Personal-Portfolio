@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test - Ayush Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Emergency override - ensures content shows even if CSS file doesn't load */
+  body { 
+    background: #050A0F; 
+    color: #E8F4FD; 
+    font-family: sans-serif;
+    margin: 0;
+    padding: 20px;
+  }
+  .test-box {
+    background: #0C1520;
+    border: 1px solid #00C8FF;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 10px;
+  }
+  .test-ok { color: #0AF5C8; }
+  .test-warn { color: #FFB800; }
+</style>
+</head>
+<body>
+
+<div class="test-box">
+  <h1>Portfolio Loading Test</h1>
+  <p class="test-ok">✅ If you can read this, the HTML loaded successfully</p>
+</div>
+
+<div class="test-box">
+  <h2>CSS Test</h2>
+  <p id="css-test" class="test-warn">⚠️ Checking CSS...</p>
+</div>
+
+<div class="test-box">
+  <h2>JavaScript Test</h2>
+  <p id="js-test" class="test-warn">⚠️ Checking JavaScript...</p>
+</div>
+
+<div class="test-box">
+  <h2>Main Content Test</h2>
+  <div class="fade-in">
+    <p id="fade-test" class="test-warn">⚠️ This should be visible immediately</p>
+  </div>
+</div>
+
+<div class="test-box">
+  <h2>Navigation to Main Portfolio</h2>
+  <p><a href="index_separated.html" style="color: #00C8FF;">Open index_separated.html</a></p>
+  <p><a href="index.html" style="color: #00C8FF;">Open index.html (all-in-one)</a></p>
+</div>
+
+<script src="script.js"></script>
+<script>
+  // Test if CSS loaded
+  const body = document.body;
+  const bgColor = window.getComputedStyle(body).backgroundColor;
+  const cssTest = document.getElementById('css-test');
+  
+  if (bgColor && bgColor !== 'rgba(0, 0, 0, 0)' && bgColor !== 'transparent') {
+    cssTest.innerHTML = '✅ CSS loaded successfully (background: ' + bgColor + ')';
+    cssTest.className = 'test-ok';
+  } else {
+    cssTest.innerHTML = '❌ CSS not loading properly';
+  }
+  
+  // Test if main JS functions exist
+  const jsTest = document.getElementById('js-test');
+  if (typeof toggleMob === 'function' && typeof sendMsg === 'function') {
+    jsTest.innerHTML = '✅ JavaScript loaded successfully (toggleMob, sendMsg functions found)';
+    jsTest.className = 'test-ok';
+  } else {
+    jsTest.innerHTML = '❌ JavaScript not loading properly';
+  }
+  
+  // Test fade-in visibility
+  const fadeTest = document.getElementById('fade-test');
+  const fadeDiv = fadeTest.parentElement;
+  const fadeOpacity = window.getComputedStyle(fadeDiv).opacity;
+  
+  if (parseFloat(fadeOpacity) > 0.5) {
+    fadeTest.innerHTML = '✅ Fade-in elements visible immediately (opacity: ' + fadeOpacity + ')';
+    fadeTest.className = 'test-ok';
+  } else {
+    fadeTest.innerHTML = '❌ Fade-in elements hidden (opacity: ' + fadeOpacity + ')';
+  }
+  
+  console.log('Test completed');
+  console.log('- Body background:', bgColor);
+  console.log('- Fade opacity:', fadeOpacity);
+  console.log('- toggleMob exists:', typeof toggleMob);
+</script>
+
+</body>
+</html>

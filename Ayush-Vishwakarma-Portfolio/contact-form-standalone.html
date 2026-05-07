@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Ayush Vishwakarma - Python Developer</title>
+<meta name="description" content="Get in touch with Ayush Vishwakarma. Available for freelance projects, collaborations, and opportunities.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- EmailJS SDK -->
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<style>
+:root {
+  --primary: #00e5ff;
+  --secondary: #0af5c8;
+  --accent: #6b7cff;
+  --bg-dark: #0a0e27;
+  --bg-light: #0f1229;
+  --card-bg: #1a1f3a;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e7ff;
+  --text-muted: #8892b0;
+  --border-color: rgba(0, 229, 255, 0.1);
+  --border-hover: rgba(0, 229, 255, 0.3);
+  --shadow-lg: 0 12px 40px rgba(0, 229, 255, 0.1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --success-color: #10b981;
+  --error-color: #ef4444;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg, var(--bg-dark) 0%, var(--bg-light) 100%);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(0, 229, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(107, 124, 255, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Container */
+.contact-wrapper {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1200px;
+}
+
+.contact-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contact-header h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+
+.contact-header h1 .gradient {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.contact-header p {
+  font-size: 1rem;
+  color: var(--text-muted);
+  max-width: 500px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* Main Contact Grid */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Contact Info Cards */
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+}
+
+.info-card {
+  background: rgba(26, 31, 58, 0.6);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  transition: var(--transition);
+}
+
+.info-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.info-icon {
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.info-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.4rem;
+}
+
+.info-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.info-value a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
+}
+
+.info-value a:hover {
+  text-decoration: underline;
+  color: var(--secondary);
+}
+
+/* CONTACT FORM STYLES */
+.form-container {
+  background: rgba(26, 31, 58, 0.7);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  padding: 2.5rem;
+  backdrop-filter: blur(15px);
+  box-shadow: 0 8px 32px rgba(0, 229, 255, 0.08);
+  transition: var(--transition);
+}
+
+.form-container:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 8px 32px rgba(0, 229, 255, 0.12);
+}
+
+.form-container h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+}
+
+.form-subtitle {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.7rem;
+}
+
+.form-label .required {
+  color: var(--error-color);
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  background: rgba(10, 14, 39, 0.8);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  color: var(--text-primary);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.5;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  border-color: var(--primary);
+  background: rgba(10, 14, 39, 0.95);
+  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.1);
+}
+
+.form-input.success,
+.form-textarea.success {
+  border-color: var(--success-color);
+  background: rgba(16, 185, 129, 0.05);
+}
+
+.form-input.error,
+.form-textarea.error {
+  border-color: var(--error-color);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 150px;
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Form Grid */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Submit Button */
+.form-submit {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: var(--bg-dark);
+  border: none;
+  padding: 1.15rem 2rem;
+  border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 20px rgba(0, 229, 255, 0.2);
+  margin-top: 0.5rem;
+}
+
+.form-submit:hover:not(:disabled) {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(0, 229, 255, 0.3);
+}
+
+.form-submit:active:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.form-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Loading State */
+.form-submit.loading {
+  color: transparent;
+  position: relative;
+}
+
+.form-submit.loading::after {
+  content: '';
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  top: 50%;
+  left: 50%;
+  margin-left: -9px;
+  margin-top: -9px;
+  border: 2.5px solid rgba(10, 14, 39, 0.3);
+  border-radius: 50%;
+  border-top-color: var(--bg-dark);
+  animation: spinner 0.8s linear infinite;
+}
+
+@keyframes spinner {
+  to { transform: rotate(360deg); }
+}
+
+/* Messages */
+.form-message {
+  margin-top: 1.5rem;
+  padding: 1.2rem 1.5rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: none;
+  animation: slideIn 0.4s ease forwards;
+  border-left: 4px solid;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.form-message.success {
+  background: rgba(16, 185, 129, 0.1);
+  border-color: var(--success-color);
+  color: #10b981;
+  display: block;
+}
+
+.form-message.error {
+  background: rgba(239, 68, 68, 0.1);
+  border-color: var(--error-color);
+  color: #ef4444;
+  display: block;
+}
+
+.form-message.info {
+  background: rgba(0, 229, 255, 0.1);
+  border-color: var(--primary);
+  color: var(--primary);
+  display: block;
+}
+
+/* Error Text */
+.form-error {
+  display: none;
+  font-size: 0.75rem;
+  color: var(--error-color);
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
+.form-input.error ~ .form-error,
+.form-textarea.error ~ .form-error {
+  display: block;
+}
+
+/* Social Links */
+.social-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+}
+
+.social-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.2rem;
+  display: block;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.social-btn {
+  width: 44px;
+  height: 44px;
+  background: rgba(0, 229, 255, 0.1);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1.2rem;
+  transition: var(--transition);
+}
+
+.social-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(0, 229, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .form-container {
+    padding: 1.8rem 1.2rem;
+  }
+  
+  .contact-header h1 {
+    font-size: clamp(1.5rem, 4vw, 2.2rem);
+  }
+  
+  .form-container h2 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.contact-wrapper {
+  animation: fadeIn 0.6s ease forwards;
+}
+</style>
+</head>
+<body>
+
+<div class="contact-wrapper">
+  <!-- Header -->
+  <div class="contact-header">
+    <h1>Let's <span class="gradient">Connect</span></h1>
+    <p>Have a project in mind or just want to say hello? Feel free to reach out! I'm always excited to collaborate on interesting opportunities.</p>
+  </div>
+
+  <!-- Contact Grid -->
+  <div class="contact-grid">
+    <!-- Contact Info Cards -->
+    <div class="contact-info">
+      <div class="info-card">
+        <div class="info-icon">📧</div>
+        <div class="info-label">Email</div>
+        <div class="info-value">
+          <a href="mailto:vishwakarmaayush3884@gmail.com">vishwakarmaayush3884@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">📞</div>
+        <div class="info-label">Phone</div>
+        <div class="info-value">
+          <a href="tel:+918960819513">+91 8960819513</a>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div class="info-label">Location</div>
+        <div class="info-value">Kanpur, India</div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🕐</div>
+        <div class="info-label">Response Time</div>
+        <div class="info-value">Within 24 hours</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Contact Form -->
+  <div class="form-container">
+    <h2>Send me a Message ✨</h2>
+    <p class="form-subtitle">Fill out the form below and I'll get back to you as soon as possible</p>
+
+    <form id="contactForm">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">
+            Your Name <span class="required">*</span>
+          </label>
+          <input 
+            type="text" 
+            id="from_name" 
+            class="form-input" 
+            placeholder="John Doe"
+            required>
+          <div class="form-error">Please enter your name (min 2 characters)</div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            Your Email <span class="required">*</span>
+          </label>
+          <input 
+            type="email" 
+            id="from_email" 
+            class="form-input" 
+            placeholder="your@email.com"
+            required>
+          <div class="form-error">Please enter a valid email address</div>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input 
+          type="text" 
+          id="subject" 
+          class="form-input" 
+          placeholder="Project inquiry, collaboration, or opportunity...">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">
+          Message <span class="required">*</span>
+        </label>
+        <textarea 
+          id="message" 
+          class="form-textarea" 
+          placeholder="Tell me about your project, idea, or just say hello..."
+          required></textarea>
+        <div class="form-error">Please enter your message (min 10 characters)</div>
+      </div>
+
+      <button type="submit" class="form-submit">
+        Send Message 🚀
+      </button>
+
+      <div id="formMessage" class="form-message"></div>
+    </form>
+
+    <!-- Social Links -->
+    <div class="social-section">
+      <span class="social-label">Connect With Me</span>
+      <div class="social-links">
+        <a href="https://github.com/ayush3884" target="_blank" class="social-btn" title="GitHub">⚡</a>
+        <a href="https://www.linkedin.com/in/ayush-vishwakarma-689102326/" target="_blank" class="social-btn" title="LinkedIn">in</a>
+        <a href="https://www.instagram.com/rtw.ayush_?igsh=dmt6cTV2d3ZoZDho" target="_blank" class="social-btn" title="Instagram">📸</a>
+        <a href="https://twitter.com" target="_blank" class="social-btn" title="Twitter">𝕏</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EmailJS Configuration -->
+<script>
+// ╔════════════════════════════════════════════════════════════════╗
+// ║          EmailJS Contact Form - Setup Instructions            ║
+// ╚════════════════════════════════════════════════════════════════╝
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// STEP 1: Initialize EmailJS with your Public Key
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Get from: https://dashboard.emailjs.com/admin/account
+// Copy: Account → Public Key (starts with 'pub_')
+
+const YOUR_PUBLIC_KEY = "zmUtaRJsY6DpQyKsr";  // ✓ Configured
+emailjs.init(YOUR_PUBLIC_KEY);
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// STEP 2: Email Service & Template IDs
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// Service ID: Get from EmailJS Dashboard → Services
+// Template ID: Get from EmailJS Dashboard → Email Templates
+
+const YOUR_SERVICE_ID = "service_xo900vf";    // ✓ Configured
+const YOUR_TEMPLATE_ID = "template_o20kztf";  // ✓ Configured
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// STEP 3: Form Submission Handler
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+const contactForm = document.getElementById('contactForm');
+const submitBtn = contactForm.querySelector('.form-submit');
+const messageDiv = document.getElementById('formMessage');
+
+contactForm.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  
+  // Get form values
+  const from_name = document.getElementById('from_name').value.trim();
+  const from_email = document.getElementById('from_email').value.trim();
+  const subject = document.getElementById('subject').value.trim() || 'Contact Form Message';
+  const message = document.getElementById('message').value.trim();
+  
+  // Reset previous messages
+  messageDiv.className = 'form-message';
+  messageDiv.textContent = '';
+  
+  // Clear previous validation states
+  document.querySelectorAll('.form-input, .form-textarea').forEach(field => {
+    field.classList.remove('error', 'success');
+  });
+  
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // VALIDATION
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  let isValid = true;
+  let errorMessage = '';
+
+  // Validate Name
+  if (!from_name) {
+    document.getElementById('from_name').classList.add('error');
+    errorMessage = 'Please enter your name';
+    isValid = false;
+  } else if (from_name.length < 2) {
+    document.getElementById('from_name').classList.add('error');
+    errorMessage = 'Name must be at least 2 characters long';
+    isValid = false;
+  } else {
+    document.getElementById('from_name').classList.add('success');
+  }
+
+  // Validate Email
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!from_email) {
+    document.getElementById('from_email').classList.add('error');
+    errorMessage = errorMessage || 'Please enter your email address';
+    isValid = false;
+  } else if (!emailRegex.test(from_email)) {
+    document.getElementById('from_email').classList.add('error');
+    errorMessage = errorMessage || 'Please enter a valid email address';
+    isValid = false;
+  } else {
+    document.getElementById('from_email').classList.add('success');
+  }
+
+  // Validate Message
+  if (!message) {
+    document.getElementById('message').classList.add('error');
+    errorMessage = errorMessage || 'Please enter your message';
+    isValid = false;
+  } else if (message.length < 10) {
+    document.getElementById('message').classList.add('error');
+    errorMessage = errorMessage || 'Message must be at least 10 characters long';
+    isValid = false;
+  } else {
+    document.getElementById('message').classList.add('success');
+  }
+
+  if (!isValid) {
+    messageDiv.className = 'form-message error';
+    messageDiv.textContent = '❌ ' + errorMessage;
+    return;
+  }
+  
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  // SHOW LOADING STATE
+  // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  
+  submitBtn.disabled = true;
+  submitBtn.classList.add('loading');
+  submitBtn.textContent = 'Sending...';
+  
+  try {
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // SEND EMAIL VIA EMAILJS
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // Template variables should match:
+    // - from_name
+    // - from_email
+    // - subject
+    // - message
+    
+    const response = await emailjs.send(
+      YOUR_SERVICE_ID,
+      YOUR_TEMPLATE_ID,
+      {
+        from_name: from_name,           // Sender's name
+        from_email: from_email,         // Sender's email (reply-to)
+        subject: subject,               // Email subject
+        message: message                // Email message body
+      }
+    );
+    console.log('=== EMAILJS DEBUG INFO ===');
+    console.log('EmailJS Response:', response);
+    console.log('Response Status:', response.status);
+    console.log('Response Text:', response.text);
+    console.log('Full Response Object:', JSON.stringify(response, null, 2));
+    console.log('Service ID:', YOUR_SERVICE_ID);
+    console.log('Template ID:', YOUR_TEMPLATE_ID);
+    console.log('========================');
+
+    if (response.status === 200) {
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      // SUCCESS
+      // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+      
+      messageDiv.className = 'form-message success';
+      messageDiv.textContent = '✨ Message sent successfully! I\'ll get back to you soon.';
+      
+      // Reset form
+      contactForm.reset();
+      
+      // Clear validation states after 3 seconds
+      setTimeout(() => {
+        document.querySelectorAll('.form-input, .form-textarea').forEach(field => {
+          field.classList.remove('error', 'success');
+        });
+        messageDiv.className = 'form-message';
+      }, 3000);
+    } else {
+      throw new Error('Failed to send message');
+    }
+    
+  } catch (error) {
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // ERROR HANDLING
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    
+    console.error('EmailJS Error:', error);
+    
+    let errorMessage = '❌ Failed to send message. ';
+    
+    if (error.text) {
+      if (error.text.includes('Invalid public key')) {
+        errorMessage += 'Check your Public Key.';
+      } else if (error.text.includes('Invalid service ID')) {
+        errorMessage += 'Check your Service ID.';
+      } else if (error.text.includes('Invalid template ID')) {
+        errorMessage += 'Check your Template ID.';
+      } else {
+        errorMessage += error.text;
+      }
+    }
+    
+    messageDiv.className = 'form-message error';
+    messageDiv.textContent = errorMessage;
+  } finally {
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    // RESET BUTTON
+    // ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+    
+    submitBtn.disabled = false;
+    submitBtn.classList.remove('loading');
+    submitBtn.textContent = 'Send Message 🚀';
+  }
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// REAL-TIME VALIDATION
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+document.getElementById('from_name').addEventListener('blur', function() {
+  const isValid = this.value.trim().length >= 2;
+  this.classList.toggle('error', !isValid);
+  this.classList.toggle('success', isValid);
+});
+
+document.getElementById('from_email').addEventListener('blur', function() {
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  const isValid = emailRegex.test(this.value.trim());
+  this.classList.toggle('error', !isValid);
+  this.classList.toggle('success', isValid);
+});
+
+document.getElementById('message').addEventListener('blur', function() {
+  const isValid = this.value.trim().length >= 10;
+  this.classList.toggle('error', !isValid);
+  this.classList.toggle('success', isValid);
+});
+
+// Remove error on focus
+document.querySelectorAll('.form-input, .form-textarea').forEach(field => {
+  field.addEventListener('focus', function() {
+    this.classList.remove('error');
+  });
+});
+
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+// CONSOLE LOG FOR SETUP REFERENCE
+// ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+console.log('%c📧 EmailJS Contact Form Ready', 'color: #00e5ff; font-size: 14px; font-weight: bold;');
+console.log('%c✅ Public Key Setup: Check script line 595', 'color: #10b981;');
+console.log('%c✅ Service ID Setup: Check script line 604', 'color: #10b981;');
+console.log('%c✅ Template ID Setup: Check script line 605', 'color: #10b981;');
+console.log('%cSetup Guide: https://www.emailjs.com/docs/', 'color: #6b7cff;');
+</script>
+
+</body>
+</html>
