@@ -4,6 +4,28 @@ function toggleMob() {
   document.getElementById('mobNav').classList.toggle('open');
 }
 
+// Mobile menu toggle for hamburger
+function toggleMobileMenu() {
+  const navMenu = document.getElementById('navMenu');
+  const hamburger = document.getElementById('hamburger');
+  
+  navMenu.classList.toggle('active');
+  hamburger.classList.toggle('active');
+}
+
+// Close mobile menu when clicking on a link
+document.addEventListener('DOMContentLoaded', function() {
+  const navLinks = document.querySelectorAll('.nav-link');
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const navMenu = document.getElementById('navMenu');
+      const hamburger = document.getElementById('hamburger');
+      navMenu.classList.remove('active');
+      hamburger.classList.remove('active');
+    });
+  });
+});
+
 // Scroll top
 window.addEventListener('scroll',()=>{
   document.getElementById('stbtn').classList.toggle('show',window.scrollY>400);
